@@ -14,7 +14,7 @@ python baseline.py
 python -m unittest discover -s tests
 ```
 
-Current clean test result: logistic regression macro F1 is approximately **0.959**, compared with **0.019** for the majority baseline.
+Current clean test result: logistic regression macro F1 is approximately **0.959**, compared with **0.019** for the majority baseline. The result is deterministic under the fixed split and seed.
 
 ## Project roadmap
 
