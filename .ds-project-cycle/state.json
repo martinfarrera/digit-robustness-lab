@@ -1,0 +1,26 @@
+{
+  "project_number": 2,
+  "project_name": "Digit Robustness Lab",
+  "duration_days": 5,
+  "current_day": 1,
+  "status": "active",
+  "today": {
+    "completed": [
+      "Selected handwritten digit robustness as the intermediate project question",
+      "Established a stratified clean-image baseline with logistic regression and a majority predictor",
+      "Added reproducibility test, README, requirements, and ignore rules"
+    ],
+    "checks": [
+      "python3 -m unittest discover -s tests",
+      "python3 baseline.py"
+    ]
+  },
+  "tomorrow": {
+    "tasks": [
+      "Create controlled image translations for shifts of one and two pixels",
+      "Add data-quality checks for shape, label coverage, and deterministic transformations",
+      "Document examples and compare clean versus shifted sample images"
+    ]
+  },
+  "history": []
+}
