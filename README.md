@@ -16,6 +16,21 @@ python -m unittest discover -s tests
 
 Current clean test result: logistic regression macro F1 is approximately **0.959**, compared with **0.019** for the majority baseline. The result is deterministic under the fixed split and seed.
 
+## Day 2: controlled translations and data quality
+
+`shifts.py` translates every image by whole pixels (1 and 2 pixels, right/left/down/up), filling vacated pixels with background zeros. It also audits the dataset and the transformations:
+
+```bash
+python shifts.py                          # JSON quality report + reports/shift_examples.png
+python shifts.py --figure path/to/out.png # custom figure location
+```
+
+All six checks pass: consistent 8x8 shape, all 10 labels present (174–183 samples each), pixel range 0–16, no missing values, deterministic shifts, and shape-preserving shifts.
+
+The report also measures the share of total ink pushed off the canvas by each shift. Horizontal shifts lose little (0.01% for `left_1`, 6.5% for `right_2`), while vertical shifts lose much more (about 12% at one pixel and 25–26% at two pixels), because the digits fill the image height. Vertical translations are therefore expected to hurt accuracy more, a hypothesis to test on day 3.
+
+![Clean versus shifted digits](reports/shift_examples.png)
+
 ## Project roadmap
 
 1. Establish a reproducible clean baseline.

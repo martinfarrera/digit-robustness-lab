@@ -2,25 +2,31 @@
   "project_number": 2,
   "project_name": "Digit Robustness Lab",
   "duration_days": 5,
-  "current_day": 1,
+  "current_day": 2,
   "status": "active",
   "today": {
     "completed": [
-      "Selected handwritten digit robustness as the intermediate project question",
-      "Established a stratified clean-image baseline with logistic regression and a majority predictor",
-      "Added reproducibility test, README, requirements, and ignore rules"
+      "Added shifts.py with deterministic 1- and 2-pixel translations in four directions (zero fill)",
+      "Added data-quality checks: shape, label coverage, pixel range, missing values, shift determinism and shape preservation",
+      "Measured ink lost per shift: vertical shifts lose ~12% (1px) and ~25% (2px) versus <=6.5% horizontally",
+      "Generated reports/shift_examples.png comparing clean and shifted images and documented it in README"
     ],
     "checks": [
-      "python3 -m unittest discover -s tests",
-      "python3 baseline.py"
+      "python3 -m unittest discover -s tests (9 tests OK)",
+      "python3 shifts.py (all 6 checks true)",
+      "python3 baseline.py (logistic regression macro F1 0.959)"
     ]
   },
   "tomorrow": {
     "tasks": [
-      "Create controlled image translations for shifts of one and two pixels",
-      "Add data-quality checks for shape, label coverage, and deterministic transformations",
-      "Document examples and compare clean versus shifted sample images"
+      "Evaluate the clean-trained logistic regression on each shifted test set and report macro F1 per shift",
+      "Compare at least one alternative (shift-augmented training and/or k-NN or SVM) with 5-fold stratified cross-validation",
+      "Run error analysis: confusion matrix and most-confused digit pairs under the worst shift",
+      "Test whether vertical shifts hurt more than horizontal ones, as the ink-loss measurement suggests"
     ]
   },
-  "history": []
+  "history": [
+    {"day": 1, "summary": "Clean baseline: logistic regression macro F1 0.959 vs 0.019 majority"},
+    {"day": 2, "date": "2026-12-28", "summary": "Controlled translations, data-quality checks and clean-vs-shifted example figure"}
+  ]
 }
