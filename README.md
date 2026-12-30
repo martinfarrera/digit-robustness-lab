@@ -31,6 +31,32 @@ The report also measures the share of total ink pushed off the canvas by each sh
 
 ![Clean versus shifted digits](reports/shift_examples.png)
 
+## Day 3: robustness evaluation and error analysis
+
+`day3.py` fits the logistic-regression model on the clean training split only, then evaluates the untouched test labels against clean and translated test images:
+
+```bash
+python day3.py
+python -m unittest discover -s tests
+```
+
+The clean test F1 remains **0.959**. Translation causes a large drop:
+
+| Shift | Macro F1 |
+| --- | ---: |
+| `right_1` | 0.390 |
+| `left_1` | 0.417 |
+| `down_1` | 0.357 |
+| `up_1` | 0.281 |
+| `right_2` | 0.142 |
+| `left_2` | 0.105 |
+| `down_2` | 0.044 |
+| `up_2` | 0.027 |
+
+The mean F1 is **0.264** for horizontal shifts and **0.177** for vertical shifts, supporting the day-2 ink-loss hypothesis. The worst case is `up_2` (F1 **0.027**). Its largest off-diagonal errors are 6→4 (45 cases), 9→7 (45), 0→4 (43), 3→7 (42), and 2→4 (37). These errors are descriptive of this small 8×8 benchmark, not a claim about real handwriting.
+
+As an interpretable alternative, 3-nearest-neighbor achieves **0.988 ± 0.004 macro F1** over 5 stratified folds on clean training data. This is a clean-data comparison only; robustness of the alternative model is intentionally reserved for a later packaging step.
+
 ## Project roadmap
 
 1. Establish a reproducible clean baseline.

@@ -2,31 +2,33 @@
   "project_number": 2,
   "project_name": "Digit Robustness Lab",
   "duration_days": 5,
-  "current_day": 2,
+  "current_day": 3,
   "status": "active",
   "today": {
     "completed": [
-      "Added shifts.py with deterministic 1- and 2-pixel translations in four directions (zero fill)",
-      "Added data-quality checks: shape, label coverage, pixel range, missing values, shift determinism and shape preservation",
-      "Measured ink lost per shift: vertical shifts lose ~12% (1px) and ~25% (2px) versus <=6.5% horizontally",
-      "Generated reports/shift_examples.png comparing clean and shifted images and documented it in README"
+      "Added day3.py to evaluate clean-trained logistic regression on all eight shifted test sets",
+      "Compared a 3-nearest-neighbor alternative with 5-fold stratified cross-validation (0.988 +/- 0.004 macro F1)",
+      "Computed horizontal and vertical mean macro F1: 0.264 versus 0.177",
+      "Analyzed worst shift up_2 (macro F1 0.027) with a fixed 10x10 confusion matrix and top error pairs",
+      "Documented the robustness results and interpretation in README"
     ],
     "checks": [
-      "python3 -m unittest discover -s tests (9 tests OK)",
-      "python3 shifts.py (all 6 checks true)",
-      "python3 baseline.py (logistic regression macro F1 0.959)"
+      "python3 -m unittest tests.test_day3 (4 tests OK)",
+      "python3 day3.py (deterministic JSON report; clean F1 0.959, worst shift up_2)",
+      "python3 -m unittest discover -s tests (13 tests OK)"
     ]
   },
   "tomorrow": {
     "tasks": [
-      "Evaluate the clean-trained logistic regression on each shifted test set and report macro F1 per shift",
-      "Compare at least one alternative (shift-augmented training and/or k-NN or SVM) with 5-fold stratified cross-validation",
-      "Run error analysis: confusion matrix and most-confused digit pairs under the worst shift",
-      "Test whether vertical shifts hurt more than horizontal ones, as the ink-loss measurement suggests"
+      "Package robustness metrics into a reusable report or inference interface",
+      "Add charts for F1 by shift and clean-versus-shifted performance",
+      "Add a reproducible command that writes the packaged analysis artifact",
+      "Document the packaging format and prepare the Streamlit app inputs for day 5"
     ]
   },
   "history": [
     {"day": 1, "summary": "Clean baseline: logistic regression macro F1 0.959 vs 0.019 majority"},
-    {"day": 2, "date": "2026-12-28", "summary": "Controlled translations, data-quality checks and clean-vs-shifted example figure"}
+    {"day": 2, "date": "2026-12-28", "summary": "Controlled translations, data-quality checks and clean-vs-shifted example figure"},
+    {"day": 3, "date": "2026-12-28", "summary": "Shift robustness evaluation, KNN cross-validation and worst-shift error analysis"}
   ]
 }
